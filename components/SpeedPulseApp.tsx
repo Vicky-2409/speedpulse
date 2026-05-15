@@ -4,8 +4,11 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { Activity, BarChart3, ChevronRight, Moon, Sun, Wifi } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
+import AdSlot from "@/components/AdSlot";
 import { legalPages } from "@/lib/legal";
 import { seoPages } from "@/lib/seo";
+
+const adSlotHome = process.env.NEXT_PUBLIC_ADSENSE_SLOT_HOME ?? "";
 
 const SpeedTestPanel = dynamic(() => import("@/components/SpeedTestPanel"), {
   ssr: false,
@@ -135,7 +138,7 @@ export default function SpeedPulseApp() {
             {[
               ["Real-time", "meter"],
               ["Local", "history"],
-              ["SEO", "ready"],
+              ["Free", "to use"],
             ].map(([top, bottom]) => (
               <div key={top} className="glass rounded-2xl p-4">
                 <div className="text-base font-semibold">{top}</div>
@@ -148,6 +151,12 @@ export default function SpeedPulseApp() {
           <SpeedTestPanel />
         </div>
       </section>
+
+      {adSlotHome ? (
+        <section className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
+          <AdSlot slot={adSlotHome} format="horizontal" />
+        </section>
+      ) : null}
 
       <section id="learn" className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="mb-8 flex items-end justify-between gap-5">

@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Inter } from "next/font/google";
+import CookieConsent from "@/components/CookieConsent";
+import { adsenseClient, siteName, siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const inter = Inter({
@@ -8,11 +11,13 @@ const inter = Inter({
   display: "swap",
 });
 
+const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://speedpulse.app"),
+  metadataBase: new URL(siteUrl),
   title: {
-    default: "SpeedPulse - Internet Speed Test, WiFi Speed Test and Ping Test",
-    template: "%s | SpeedPulse",
+    default: `${siteName} - Internet Speed Test, WiFi Speed Test and Ping Test`,
+    template: `%s | ${siteName}`,
   },
   description:
     "Check internet speed online with SpeedPulse. Run a fast internet speed test, wifi speed test, upload speed test, ping test, jitter test, and broadband speed checker.",
@@ -26,22 +31,32 @@ export const metadata: Metadata = {
     "upload speed test",
   ],
   openGraph: {
-    title: "SpeedPulse - Premium Internet Speed Test",
+    title: `${siteName} - Premium Internet Speed Test`,
     description:
       "Run a modern internet speed test with download, upload, ping, jitter, ISP details, history, and shareable results.",
-    url: "https://speedpulse.app",
-    siteName: "SpeedPulse",
+    url: siteUrl,
+    siteName,
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "SpeedPulse - Internet Speed Test",
+    title: `${siteName} - Internet Speed Test`,
     description: "Check internet speed online with real download, upload, ping, and jitter metrics.",
   },
   robots: {
     index: true,
     follow: true,
   },
+  other: {
+    "google-adsense-account": adsenseClient,
+  },
+  ...(googleVerification
+    ? {
+        verification: {
+          google: googleVerification,
+        },
+      }
+    : {}),
 };
 
 export default function RootLayout({
@@ -51,7 +66,21 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.variable} antialiased`}>{children}</body>
+      <head>
+        {adsenseClient ? (
+          <Script
+            id="adsense-head"
+            async
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient}`}
+            crossOrigin="anonymous"
+            strategy="beforeInteractive"
+          />
+        ) : null}
+      </head>
+      <body className={`${inter.variable} antialiased`}>
+        {children}
+        <CookieConsent />
+      </body>
     </html>
   );
 }

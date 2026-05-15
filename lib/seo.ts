@@ -1,4 +1,6 @@
-export const siteUrl = "https://speedpulse.app";
+import { siteUrl } from "@/lib/site";
+
+export { siteUrl };
 
 export const seoPages = [
   {

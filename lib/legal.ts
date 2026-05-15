@@ -23,19 +23,19 @@ export const legalPages = [
           "SpeedPulse uses third-party services for speed measurement and IP/ISP lookup. These services may receive technical request data such as IP address, browser details, and timing information according to their own policies.",
       },
       {
-        title: "Advertising and analytics",
+        title: "Advertising (Google AdSense)",
         body:
-          "If advertising or analytics are enabled, partners such as Google AdSense may use cookies or similar technologies to measure ad performance, prevent abuse, personalize ads where allowed, and provide aggregate reporting.",
+          "SpeedPulse may display ads through Google AdSense. Google and its partners may use cookies to serve ads based on your prior visits to this site or other sites, measure ad performance, and prevent fraud. You can manage ad personalization at https://adssettings.google.com or opt out of personalized advertising at https://www.aboutads.info/choices.",
       },
       {
         title: "Your choices",
         body:
-          "You can clear local test history inside the app, disable cookies in your browser, use private browsing, or adjust personalized advertising settings through your browser and ad provider controls.",
+          "You can accept or reject non-essential cookies using the banner on first visit, clear local test history inside the app, disable cookies in your browser, or adjust Google ad settings at https://adssettings.google.com.",
       },
       {
         title: "Contact",
         body:
-          "For privacy questions, contact us through the Contact page. Replace the placeholder contact address with your real business email before publishing.",
+          "For privacy questions, email us at speedpulseapp@gmail.com or use the Contact page.",
       },
     ],
   },
@@ -85,7 +85,7 @@ export const legalPages = [
       {
         title: "General contact",
         body:
-          "Email: contact@speedpulse.app. Replace this placeholder with your real email address before publishing the website publicly.",
+          "Email: speedpulseapp@gmail.com",
       },
       {
         title: "What to include",

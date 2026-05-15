@@ -2,9 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Activity, ArrowLeft, CheckCircle2 } from "lucide-react";
 import { notFound } from "next/navigation";
+import AdSlot from "@/components/AdSlot";
 import LegalPage from "@/components/LegalPage";
 import { legalPages } from "@/lib/legal";
 import { seoPages, siteUrl, webPageSchema } from "@/lib/seo";
+
+const adSlotArticle = process.env.NEXT_PUBLIC_ADSENSE_SLOT_ARTICLE ?? "";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -130,6 +133,12 @@ export default async function SeoPage({ params }: Props) {
             ))}
           </div>
         </div>
+
+        {adSlotArticle ? (
+          <section className="mt-8">
+            <AdSlot slot={adSlotArticle} format="auto" />
+          </section>
+        ) : null}
 
         <section className="mt-8 grid gap-4 sm:grid-cols-2">
           <div className="glass rounded-2xl p-6">
